@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>管理端 · 签到看板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="page-admin">
+    <div class="atmosphere atmosphere-admin" aria-hidden="true"></div>
+
+    <section id="login-panel" class="admin-shell login-shell">
+      <p class="brand">签到看板</p>
+      <h1 class="headline headline-sm">管理端</h1>
+      <p class="lede">仅可通过本页密码登录管理。</p>
+      <form id="login-form" class="checkin-form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">密码</span>
+          <input id="password-input" type="password" required placeholder="管理员密码" />
+        </label>
+        <button type="submit" class="btn-primary">登录</button>
+      </form>
+      <p class="status" id="login-status" role="status"></p>
+    </section>
+
+    <section id="dashboard" class="admin-shell dashboard hidden">
+      <header class="dash-header">
+        <div>
+          <p class="brand brand-inline">签到看板 · 管理</p>
+          <p class="count-line dash-count">
+            入座人数 <strong id="admin-count">0</strong>
+          </p>
+        </div>
+        <div class="dash-actions">
+          <label class="refresh-control">
+            刷新
+            <select id="refresh-interval" aria-label="自动刷新间隔">
+              <option value="0">手动</option>
+              <option value="3000">3 秒</option>
+              <option value="5000" selected>5 秒</option>
+              <option value="10000">10 秒</option>
+              <option value="30000">30 秒</option>
+            </select>
+          </label>
+          <button type="button" class="btn-ghost" id="refresh-btn">立即刷新</button>
+          <button type="button" class="btn-ghost danger" id="reset-btn">全部重置</button>
+          <button type="button" class="btn-ghost" id="logout-btn">退出</button>
+        </div>
+      </header>
+
+      <p class="status" id="dash-status" role="status"></p>
+
+      <div class="table-wrap">
+        <table class="checkin-table">
+          <thead>
+            <tr>
+              <th>姓名</th>
+              <th>时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="checkin-tbody">
+            <tr class="empty-row">
+              <td colspan="3">暂无入座记录</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <script src="/js/admin.js"></script>
+  </body>
+</html>
